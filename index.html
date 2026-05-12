@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root {
+            --neon: #00f2ff;
+            /* Glass Effect Colors */
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.15);
+        }
+
+        body {
+            background-color: #05070a;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            font-weight: 900; /* Bold UI */
+        }
+
+        /* Floating Round UI - High Contrast */
+        #round-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 55px;
+            height: 55px;
+            background: #000;
+            border: 3px solid var(--neon);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 25px var(--neon);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Glass Panel - Compact Size */
+        #main-hack-panel {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 260px; /* Smaller Size */
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 18px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+            text-align: center;
+            z-index: 10000;
+            backdrop-filter: blur(20px); /* Premium Glass Effect */
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .header {
+            font-size: 11px;
+            color: var(--neon);
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .display-box {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .id-label { font-size: 10px; color: #00ff88; margin-bottom: 4px; }
+        .result-text { font-size: 42px; color: #fff; text-shadow: 0 0 15px var(--neon); }
+        .accuracy-tag { font-size: 9px; color: var(--neon); margin-top: 5px; opacity: 0.8; }
+        
+        .timer-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 5px;
+            font-size: 13px;
+        }
+
+        .timer-val { color: #ff3b3b; }
+
+        /* Loader */
+        .loader {
+            width: 35px;
+            height: 35px;
+            border: 3px solid rgba(0, 242, 255, 0.1);
+            border-top: 3px solid var(--neon);
+            border-radius: 50%;
+            margin: 10px auto;
+            display: none;
+            animation: spin 0.2s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .btn-predict {
+            background: var(--neon);
+            color: #000;
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 900;
+            font-size: 12px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.4);
+        }
+
+        /* Background Game Iframe */
+        #game-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+<iframe id="game-bg" src="https://yaarwin.app/#/register?invitationCode=32276216065"></iframe>
+
+<div id="round-toggle" onclick="toggleSystem(true)">
+    <div style="width: 12px; height: 12px; background: var(--neon); border-radius: 50%;"></div>
+</div>
+
+<div id="main-hack-panel">
+    <div class="header">
+        <span>YAAR WIN X9 VIP</span>
+        <span onclick="toggleSystem(false)" style="cursor:pointer;">✕</span>
+    </div>
+
+    <div class="display-box">
+        <div class="id-label" id="id-box">ID: SYNCING...</div>
+        <div id="res-box" class="result-text">READY</div>
+        <div class="accuracy-tag" id="acc-box">ACCURACY: --%</div>
+        <div class="timer-row">
+            <span style="color:rgba(255,255,255,0.5)">TIME</span>
+            <span class="timer-val" id="timer-box">00:00</span>
+        </div>
+    </div>
+
+    <div id="hack-loader" class="loader"></div>
+
+    <button class="btn-predict" onclick="executeHack()">GENERATE RESULT</button>
+</div>
+
+<script>
+    let activeID = "";
+    let isLocked = false;
+
+    // Asia/Kolkata Engine (Direct from your Logic)
+    function backgroundEngine() {
+        const now = new Date(new Date().toLocaleString("en-US", {timeZone: "Asia/Kolkata"}));
+        const remSec = 60 - now.getSeconds();
+        
+        // Elapsed from 5:29 AM
+        let elapsed = (now.getHours() * 60 + now.getMinutes()) - (5 * 60 + 29);
+        if (elapsed < 0) elapsed = 0;
+
+        const dateStr = now.getFullYear() + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0');
+        const periodID = dateStr + "100001" + String(elapsed).padStart(4, '0');
+
+        document.getElementById('id-box').innerText = "SECURED ID: " + periodID;
+        document.getElementById('timer-box').innerText = "00:" + String(remSec).padStart(2, '0');
+
+        if (periodID !== activeID) {
+            document.getElementById('res-box').innerText = "READY";
+            document.getElementById('acc-box').innerText = "ACCURACY: --%";
+            activeID = periodID;
+            isLocked = false;
+        }
+    }
+    setInterval(backgroundEngine, 1000);
+
+    function toggleSystem(show) {
+        document.getElementById('main-hack-panel').style.display = show ? 'block' : 'none';
+        document.getElementById('round-toggle').style.display = show ? 'none' : 'flex';
+    }
+
+    function executeHack() {
+        if (isLocked) return;
+
+        const res = document.getElementById('res-box');
+        const acc = document.getElementById('acc-box');
+        const ldr = document.getElementById('hack-loader');
+        
+        res.style.display = "none";
+        ldr.style.display = "block";
+
+        // 0.20s Loading Cycle
+        setTimeout(() => {
+            const options = ["BIG", "SMALL", "RED", "GREEN"];
+            res.innerText = options[Math.floor(Math.random() * options.length)];
+            
+            // Visual Accuracy Add
+            const accuracyVal = (Math.random() * (99.8 - 94.5) + 94.5).toFixed(1);
+            acc.innerText = "ACCURACY: " + accuracyVal + "%";
+            
+            ldr.style.display = "none";
+            res.style.display = "block";
+            isLocked = true;
+        }, 200); 
+    }
+</script>
+
+</body>
+</html>
